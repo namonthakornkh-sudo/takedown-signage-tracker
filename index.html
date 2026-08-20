@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>รายการป้าย Takedown</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <h1>📋 รายการป้าย Takedown</h1>
+  <button id="btnAdd" class="btn btn-primary">+ เพิ่มป้ายใหม่</button>
+</header>
+
+<section class="summary">
+  <div class="card">
+    <span class="card-num" id="countAll">0</span>
+    <span class="card-label">ทั้งหมด</span>
+  </div>
+  <div class="card card-warn">
+    <span class="card-num" id="countPending">0</span>
+    <span class="card-label">ค้างโหลดรูป</span>
+  </div>
+  <div class="card card-ok">
+    <span class="card-num" id="countDone">0</span>
+    <span class="card-label">เสร็จสมบูรณ์</span>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-filter="all">ทั้งหมด</button>
+  <button class="tab" data-filter="pending">ค้างโหลดรูป</button>
+  <button class="tab" data-filter="done">เสร็จสมบูรณ์</button>
+</nav>
+
+<section class="search-bar">
+  <input type="text" id="searchInput" placeholder="ค้นหาชื่อ/รหัสป้าย, สถานที่, ผู้รับผิดชอบ..." />
+</section>
+
+<main>
+  <table class="signs-table">
+    <thead>
+      <tr>
+        <th>รูป</th>
+        <th>รหัส/ชื่อป้าย</th>
+        <th>สถานที่</th>
+        <th>วันที่ต้องถอด</th>
+        <th>ผู้รับผิดชอบ</th>
+        <th>สถานะ</th>
+        <th>จัดการ</th>
+      </tr>
+    </thead>
+    <tbody id="signsBody"></tbody>
+  </table>
+  <p id="emptyState" class="empty-state" hidden>ยังไม่มีรายการป้าย</p>
+</main>
+
+<!-- Modal: Add/Edit Sign -->
+<div id="signModal" class="modal-overlay" hidden>
+  <div class="modal">
+    <h2 id="modalTitle">เพิ่มป้ายใหม่</h2>
+    <form id="signForm">
+      <input type="hidden" id="signId" />
+      <label>รหัส/ชื่อป้าย *
+        <input type="text" id="fCode" required />
+      </label>
+      <label>สถานที่ *
+        <input type="text" id="fLocation" required />
+      </label>
+      <label>วันที่ต้องถอด
+        <input type="date" id="fDueDate" />
+      </label>
+      <label>ผู้รับผิดชอบ
+        <input type="text" id="fResponsible" />
+      </label>
+      <label>สถานะ
+        <select id="fStatus">
+          <option value="รอถอดป้าย">รอถอดป้าย</option>
+          <option value="รออัปโหลดรูป">รออัปโหลดรูป</option>
+          <option value="เสร็จสมบูรณ์">เสร็จสมบูรณ์</option>
+        </select>
+      </label>
+      <label>หมายเหตุ
+        <textarea id="fNote" rows="2"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnCancel">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Upload Photo -->
+<div id="photoModal" class="modal-overlay" hidden>
+  <div class="modal">
+    <h2>อัปโหลดรูปยืนยันการถอด</h2>
+    <input type="hidden" id="photoSignId" />
+    <input type="file" id="photoInput" accept="image/*" />
+    <div id="photoPreviewWrap" class="photo-preview-wrap" hidden>
+      <img id="photoPreview" alt="ตัวอย่างรูป" />
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="btnPhotoCancel">ยกเลิก</button>
+      <button type="button" class="btn btn-primary" id="btnPhotoUpload">อัปโหลด</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: View Photo -->
+<div id="viewPhotoModal" class="modal-overlay" hidden>
+  <div class="modal modal-view-photo">
+    <img id="viewPhotoImg" alt="รูปยืนยัน" />
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="btnClosePhotoView">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
